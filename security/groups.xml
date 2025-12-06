@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>  
+        <record id="group_replace_component" model="res.groups">
+            <field name="name">Reemplazar componentes en LdM</field>
+        </record>
+    </data>
+</odoo>

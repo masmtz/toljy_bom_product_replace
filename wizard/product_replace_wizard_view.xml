@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- wizard -->
+        <record id="view_product_replace_wizard_form" model="ir.ui.view">
+            <field name="name">view.product.replace.wizard.form</field>
+            <field name="model">product.replace.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Reemplazar componente en LdM">
+                    <div class="alert alert-info text-center" role="alert" style="margin-bottom: 10px;" name="div_msg">
+                      <strong style="font-size:14px;">
+                        <field name="msg" readonly="1"/>
+                      </strong>
+                    </div>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="search_type"/>
+                                <field name="replace_options"/>
+                                <field name="bom_ids" widget="many2many_tags" invisible="replace_options == 'gen'" required="replace_options == 'ldm'"/>
+                            </group>
+                            <group>
+                                <field name="old_prod" required="not search_type == 'add'" invisible="search_type == 'add'"/>
+                                <field name="new_prod" required="search_type in ('rep','add')" invisible="search_type == 'del'"/>
+                                <field name="change_qty"/>
+                                <field name="new_qty" invisible="not change_qty"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="replace_button" string="Ejecutar" type="object" class="oe_highlight"/>
+                        <button string="Cancelar" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record model='ir.actions.act_window' id='act_product_replace_wizard'>
+            <field name="name">Reemplazar componente</field>
+            <field name="res_model">product.replace.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_product_replace_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_product_replace_wizard" name="Reemplazar componente"
+              parent="mrp.menu_mrp_bom"
+              action="act_product_replace_wizard"/>
+    </data>
+</odoo>
